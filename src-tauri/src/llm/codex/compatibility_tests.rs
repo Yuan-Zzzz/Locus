@@ -413,7 +413,8 @@ async fn http_fallback_sends_zstd_lite_and_reports_failed_event() {
         error.contains("invalid_prompt"),
         "unexpected error: {error}"
     );
-    assert!(cached_websocket_http_fallback_enabled(Some(&sid), Some(&base), None).await);
+    let connection_key = websocket_connection_key(Some(&base), None, CODEX_CLIENT_VERSION);
+    assert!(cached_websocket_http_fallback_enabled(Some(&sid), &connection_key).await);
     server.await.unwrap();
     invalidate_cached_session(&sid);
 }

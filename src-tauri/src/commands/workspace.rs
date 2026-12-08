@@ -420,7 +420,7 @@ impl Default for CodexTransportMode {
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct CodexModelConfig {
-    /// Follow the stable CLI/app-server version when refreshing the model catalog.
+    /// Follow the stable CLI/app-server version for the model catalog and subscription requests.
     #[serde(default = "default_codex_auto_update_client_version")]
     pub auto_update_client_version: bool,
     #[serde(default)]

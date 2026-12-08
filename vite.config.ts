@@ -106,7 +106,7 @@ export default defineConfig(async () => ({
   server: {
     port: internalClient ? 14902 : 14901,
     strictPort: true,
-    host: host || false,
+    host: host || "127.0.0.1",
     hmr: host
       ? {
           protocol: "ws",

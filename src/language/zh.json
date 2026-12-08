@@ -2275,7 +2275,7 @@
   "settings.codex.transportSaveFailed": "Codex 传输路径保存失败: {0}",
   "settings.codex.prefixCacheTtlTitle": "前缀缓存窗口",
   "settings.codex.clientVersionTitle": "自动跟随 Codex 客户端版本",
-  "settings.codex.clientVersionDesc": "使用最新稳定版获取模型列表，失败时自动回退。",
+  "settings.codex.clientVersionDesc": "使用最新稳定版获取模型列表，并用成功取得目录的版本发送订阅请求。",
   "settings.codex.clientVersionSaveFailed": "Codex 客户端版本设置保存失败: {0}",
   "settings.codex.prefixCacheTtlDesc": "窗口内继续会话时保持已发送前缀稳定。",
   "settings.codex.prefixCacheTtlSaved": "Codex 前缀缓存窗口已更新",

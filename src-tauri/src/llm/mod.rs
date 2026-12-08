@@ -20,10 +20,9 @@ pub mod utf8_stream;
 pub(crate) mod upstream_model;
 pub mod web_search;
 
-// The subscription /models endpoint filters its catalog by client version.
-// Baseline: @openai/codex stable on 2026-10-08. Desktop app build numbers
-// (26.x) are not the CLI/app-server versions used by this endpoint.
-pub(crate) const CODEX_CLIENT_VERSION: &str = "0.161.0";
+// Codex subscription endpoints use the CLI/app-server version.
+// This stable baseline supports GPT-6.2 when automatic tracking is unavailable.
+pub(crate) const CODEX_CLIENT_VERSION: &str = "0.172.0";
 
 /// Normalize historical tool call arguments before replaying them to an
 /// OpenAI-shaped endpoint. Strict servers (vLLM-based providers such as
@@ -46,7 +45,13 @@ pub(crate) fn normalize_tool_call_arguments<'a>(tool_name: &str, arguments: &'a 
 
 #[cfg(test)]
 mod tests {
-    use super::normalize_tool_call_arguments;
+    use super::{normalize_tool_call_arguments, CODEX_CLIENT_VERSION};
+
+    #[test]
+    fn codex_baseline_supports_gpt_6_2() {
+        let baseline = semver::Version::parse(CODEX_CLIENT_VERSION).unwrap();
+        assert!(baseline >= semver::Version::new(0, 166, 0));
+    }
 
     #[test]
     fn empty_arguments_normalize_to_empty_object() {

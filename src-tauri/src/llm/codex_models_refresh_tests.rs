@@ -42,6 +42,7 @@ async fn changed_version_invalidates_fresh_models_and_etag_but_preserves_context
     assert!(!request.to_ascii_lowercase().contains("if-none-match:"));
     assert!(load_fresh_cache(dir.path(), CODEX_CLIENT_VERSION).is_none());
     assert!(load_fresh_cache(dir.path(), NEXT_VERSION).is_some());
+    assert_eq!(cached_client_version(dir.path()).as_deref(), Some(NEXT_VERSION));
     assert_eq!(
         cached_context_limits(dir.path(), "openai/gpt-new")
             .unwrap()

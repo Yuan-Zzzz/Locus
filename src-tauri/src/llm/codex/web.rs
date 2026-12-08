@@ -171,13 +171,14 @@ where
         locus_remote_core::network::codex_http_options(locus_remote_core::network::CodexHttpProfile::Web),
     )?;
     let url = endpoint(base_url);
+    let client_version = super::request_client_version(base_url);
     for refresh in [false, true] {
         let (access_token, account_id) = resolve_auth(refresh).await?;
         let mut request = client
             .post(&url)
             .bearer_auth(access_token)
             .header("originator", super::CODEX_ORIGINATOR_HEADER_VALUE)
-            .header("version", super::CODEX_CLIENT_VERSION)
+            .header("version", client_version.as_str())
             .json(body);
         if let Some(account_id) = account_id {
             request = request.header("ChatGPT-Account-ID", account_id);

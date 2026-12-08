@@ -2275,7 +2275,7 @@
   "settings.codex.transportSaveFailed": "Failed to save Codex transport: {0}",
   "settings.codex.prefixCacheTtlTitle": "Prefix cache window",
   "settings.codex.clientVersionTitle": "Follow the latest Codex client version",
-  "settings.codex.clientVersionDesc": "Fetch models with the latest stable version, with automatic fallback on failure.",
+  "settings.codex.clientVersionDesc": "Fetch models with the latest stable version and use the successful catalog version for subscription requests.",
   "settings.codex.clientVersionSaveFailed": "Failed to save Codex client version settings: {0}",
   "settings.codex.prefixCacheTtlDesc": "Keep the sent prefix stable when continuing a session within this window.",
   "settings.codex.prefixCacheTtlSaved": "Codex prefix cache window updated",

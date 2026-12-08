@@ -584,6 +584,10 @@ fn load_cache(cache_dir: &Path) -> Option<CodexModelsCache> {
         .and_then(|value| serde_json::from_str::<CodexModelsCache>(&value).ok())
 }
 
+pub(super) fn cached_client_version(cache_dir: &Path) -> Option<String> {
+    client_version::supported_version(&load_cache(cache_dir)?.client_version)
+}
+
 fn persist_cache(
     cache_dir: &Path,
     models: &[CodexRemoteModel],
